@@ -1,0 +1,16 @@
+{
+  "name": "toilet-barberz",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Toilet Barberz website, online booking and barber dashboard app.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "web-push": "^3.6.7"
+  }
+}

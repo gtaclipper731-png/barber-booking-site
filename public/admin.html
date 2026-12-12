@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Barber Dashboard · Toilet Barberz</title>
+  <link rel="icon" href="/logo.svg">
+  <!-- installable app -->
+  <link rel="manifest" href="/admin.webmanifest">
+  <meta name="theme-color" content="#f7f6f3">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="TB Barber">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div class="wrap">
+    <!-- login / first-time setup -->
+    <div id="loginBox" class="panel login" hidden>
+      <h2 id="loginTitle">Barber login</h2>
+      <p class="muted" id="loginSub">Enter your password.</p>
+      <form id="loginForm">
+        <label>Password<input type="password" name="pw" autocomplete="current-password" required></label>
+        <p class="error" id="loginErr"></p>
+        <button class="btn btn-wide">Continue</button>
+      </form>
+    </div>
+
+    <div id="app" hidden>
+      <div class="top">
+        <a href="/" class="brand"><img src="logo.svg" alt="" width="36" height="36"><span>Barber Dashboard</span></a>
+        <div><a href="/" target="_blank" class="btn btn-ghost btn-small">View site</a> <button class="btn btn-ghost btn-small" id="logout">Log out</button></div>
+      </div>
+      <div class="install" id="installBox" hidden>
+        <img src="/icons/icon-192.png" alt="" width="44" height="44">
+        <div class="install-text">
+          <b>Get the app</b>
+          <span id="installHow">Add this dashboard to your home screen so it opens like an app.</span>
+        </div>
+        <button type="button" class="btn btn-small" id="installBtn" hidden>Install</button>
+        <button type="button" class="install-x" id="installX" aria-label="Not now">✕</button>
+      </div>
+      <div class="tabs">
+        <button class="tab on" data-tab="overview">Home</button>
+        <button class="tab" data-tab="bookings">Bookings</button>
+        <button class="tab" data-tab="avail">Hours</button>
+        <button class="tab" data-tab="photos">Photos</button>
+        <button class="tab" data-tab="reviews">Reviews<span class="tab-dot" id="rvDot" hidden></span></button>
+        <button class="tab" data-tab="pay">Pay</button>
+        <button class="tab" data-tab="details">Details</button>
+      </div>
+
+      <!-- OVERVIEW -->
+      <section data-pane="overview">
+        <div class="panel pushbanner" id="pushBanner" hidden>
+          <div class="pb-text"><b>🔔 Get a notification for every booking</b><div class="muted" id="pushBannerText">Your phone buzzes as soon as someone books.</div></div>
+          <div class="pb-btns"><button class="btn btn-small" type="button" id="pushBannerOn">Turn on</button><button class="btn btn-ghost btn-small" type="button" id="pushBannerLater">Later</button></div>
+        </div>
+        <div class="tiles" id="tiles"></div>
+        <div class="panel" id="nextUp"></div>
+        <div class="panel">
+          <div class="dayhead">
+            <h3>Day schedule</h3>
+            <div class="daynav">
+              <button class="btn btn-ghost btn-small" id="prevDay" aria-label="Previous day">◀</button>
+              <input type="date" id="schedDate">
+              <button class="btn btn-ghost btn-small" id="nextDay" aria-label="Next day">▶</button>
+              <button class="btn btn-ghost btn-small" id="todayBtn">Today</button>
+            </div>
+          </div>
+          <p class="muted" id="schedInfo"></p>
+          <div class="sched" id="sched"></div>
+        </div>
+      </section>
+
+      <!-- ALL BOOKINGS -->
+      <section data-pane="bookings" hidden>
+        <div class="panel">
+          <div class="filters">
+            <div class="seg" id="filter">
+              <button data-f="upcoming" class="on">Upcoming</button><button data-f="today">Today</button>
+              <button data-f="unpaid">Unpaid</button><button data-f="past">Past</button><button data-f="all">All</button>
+            </div>
+            <input id="search" placeholder="Search name, phone, ref, notes…">
+            <button class="btn btn-ghost btn-small" id="exportCsv">⬇ Export CSV</button>
+          </div>
+          <p class="muted" id="listInfo"></p>
+          <div id="bookingList"></div>
+        </div>
+        <div class="panel">
+          <h3>Add a booking manually</h3>
+          <p class="muted">For people who still DM you. This blocks the time on the website.</p>
+          <form id="addForm" class="grid2">
+            <label>Name<input name="name" required></label>
+            <label>Service<select name="service" id="addService"></select></label>
+            <label>Date<input name="date" type="date" required></label>
+            <label>Time<input name="time" type="time" step="300" required></label>
+            <label>Phone<input name="phone"></label>
+            <label>Email <small>(they get a confirmation)</small><input name="email" type="email" inputmode="email"></label>
+            <label>TikTok / Insta<input name="social"></label>
+            <label>Payment<select name="payMethod"><option value="cash">Pay in person</option><option value="payid">PayID</option><option value="bank">Bank transfer</option><option value="card">Card / Apple Pay</option></select></label>
+            <label>Notes<input name="notes"></label>
+            <div><button class="btn">Add booking</button> <span class="error" id="addErr"></span></div>
+          </form>
+        </div>
+      </section>
+
+      <!-- AVAILABILITY -->
+      <section data-pane="avail" hidden>
+        <div class="panel">
+          <h3>Weekly hours</h3>
+          <p class="muted">Untick a day to close it. Customers can only book inside these hours.</p>
+          <div id="hoursEdit"></div>
+        </div>
+        <div class="panel">
+          <h3>Set times for a date</h3>
+          <p class="muted">Pick a date and the times you're free that day. This replaces the weekly hours for that date only, and works even on a day you're normally closed.</p>
+          <div class="special-add">
+            <label>Date<input type="date" id="spDate"></label>
+            <label>From<input type="time" id="spStart" value="10:00" step="900"></label>
+            <label>Until<input type="time" id="spEnd" value="14:00" step="900"></label>
+            <button class="btn btn-small" id="spAdd" type="button">Add</button>
+          </div>
+          <p class="error" id="spErr"></p>
+          <div class="chips" id="specialList"></div>
+        </div>
+        <div class="panel">
+          <h3>Days off</h3>
+          <p class="muted">Going away or busy? Block a whole day so nobody can book it.</p>
+          <div style="display:flex;gap:10px;max-width:360px"><input type="date" id="blockDate"><button class="btn btn-small" id="blockAdd" type="button">Block day</button></div>
+          <div class="chips" id="blockedList"></div>
+        </div>
+        <div class="panel grid2">
+          <label>Time between booking slots (minutes)
+            <select id="slotMinutes"><option>10</option><option>15</option><option>20</option><option>30</option><option>45</option><option>60</option></select></label>
+          <label>How far ahead people can book (days)<input type="number" id="windowDays" min="1" max="90"></label>
+          <label>Minimum notice (hours before)<input type="number" id="minNotice" min="0" max="72"></label>
+          <label>Banner message on the site <small>(e.g. "Closed for holidays till 5 Jan")</small><input id="notice" maxlength="200"></label>
+        </div>
+      </section>
+
+      <!-- PAYMENTS -->
+      <section data-pane="pay" hidden>
+        <div class="panel">
+          <h3>Payment options customers can pick</h3>
+          <p class="muted">These details are only shown to someone <b>after</b> they book, along with a booking reference so you can match the payment. Leave a field empty and the site tells them you'll message the details instead.</p>
+        </div>
+        <div class="panel">
+          <label class="switch big"><input type="checkbox" id="cardOn"> Card / Apple Pay (Stripe)</label>
+          <p class="muted">In Stripe, go to <b>Payment Links → New</b>, make one link per service at the right price, and paste each link here. A service with no link just won't offer card payment. Stripe shows Apple Pay and Google Pay automatically.</p>
+          <div id="cardLinks" class="grid2"></div>
+          <p class="muted" style="margin-bottom:0">Each payment in Stripe shows the booking reference (e.g. TB4K9X) so you can match it, then tick "Mark as paid" on that booking.</p>
+        </div>
+        <div class="panel">
+          <label class="switch big"><input type="checkbox" id="payidOn"> PayID</label>
+          <div class="grid2">
+            <label>Your PayID <small>(mobile number, email or ABN)</small><input id="payid" autocomplete="off"></label>
+            <label>Name it shows <small>(so they know it's you)</small><input id="payidName" autocomplete="off"></label>
+          </div>
+        </div>
+        <div class="panel">
+          <label class="switch big"><input type="checkbox" id="bankOn"> Bank transfer</label>
+          <div class="grid2">
+            <label>Account name<input id="accountName" autocomplete="off"></label>
+            <label>BSB<input id="bsb" autocomplete="off" inputmode="numeric" placeholder="000-000"></label>
+            <label>Account number<input id="accountNumber" autocomplete="off" inputmode="numeric"></label>
+          </div>
+        </div>
+        <div class="panel">
+          <label class="switch big"><input type="checkbox" id="inPersonOn"> Pay in person</label>
+          <label>Message for in-person payers<input id="inPersonNote" placeholder="Pay cash on the day."></label>
+        </div>
+      </section>
+
+      <!-- DETAILS -->
+      <!-- PHOTOS -->
+      <section data-pane="reviews" hidden>
+        <div class="panel">
+          <h3>Reviews</h3>
+          <p class="muted" id="rvAdminSummary"></p>
+          <p class="muted">Every review shows on the website straight away. Hide or delete any you don't want. Customers get a "how was your cut?" email about an hour after their appointment.</p>
+        </div>
+        <div id="rvAdminList"></div>
+      </section>
+
+      <section data-pane="photos" hidden>
+        <div class="panel">
+          <h3>Photos of your cuts</h3>
+          <p class="muted">These show in the "Recent cuts" section of the website. Newest goes first. You can pick several at once.</p>
+          <div class="upload-row">
+            <input id="photoCaption" maxlength="80" placeholder="Caption (optional), e.g. Mid taper + textured crop">
+            <label class="btn upload-btn">+ Add photos<input type="file" id="photoInput" accept="image/*" multiple hidden></label>
+          </div>
+          <p class="muted" id="uploadStatus"></p>
+        </div>
+        <div class="panel">
+          <p class="muted" id="photoCount"></p>
+          <div class="photo-grid" id="photoGrid"></div>
+        </div>
+      </section>
+
+      <section data-pane="details" hidden>
+        <div class="panel">
+          <h3>Services &amp; prices</h3>
+          <p class="muted">Name · price ($) · how long it takes (minutes). The time length stops double bookings. Press Save changes when you're done.</p>
+          <div id="svcEdit"></div>
+          <button type="button" class="btn btn-ghost btn-small" id="addSvc">+ Add a service</button>
+        </div>
+        <div class="panel grid2">
+          <label>Phone number <small>(leave empty to hide)</small><input id="phone" type="tel"></label>
+          <label>TikTok handle <small>(shown as @name)</small><input id="tiktok"></label>
+          <label>TikTok link <small>(paste from TikTok: Profile → Share → Copy link)</small><input id="tiktokUrl" type="url" placeholder="https://www.tiktok.com/@..."></label>
+          <label>Tagline<input id="taglineIn"></label>
+          <label>Suburb shown publicly<input id="suburb"></label>
+          <label>Full address <small>(shown after someone books)</small><input id="address"></label>
+          <label class="switch" style="margin-top:28px"><input type="checkbox" id="showFull"> Show full address on the website</label>
+        </div>
+        <div class="panel">
+          <h3>Phone notifications</h3>
+          <p class="muted" id="pushStatus">Checking…</p>
+          <div class="pb-btns">
+            <button class="btn btn-small" type="button" id="pushOn" hidden>Turn on for this phone</button>
+            <button class="btn btn-ghost btn-small" type="button" id="pushTest" hidden>Send a test</button>
+            <button class="del" type="button" id="pushOff" hidden>Turn off on this phone</button>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Booking emails &amp; texts</h3>
+          <p class="muted">These send by themselves. Customers who leave an email get a confirmation with an add-to-calendar file, and a message if you cancel their booking.</p>
+          <div id="msgStatus" style="display:grid;gap:6px;margin-bottom:14px"></div>
+          <label style="max-width:420px">Email me new bookings at <small>(leave empty for no alerts)</small><input id="notifyEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@gmail.com"></label>
+        </div>
+        <div class="panel">
+          <h3>Change password</h3>
+          <form id="pwForm" style="display:flex;gap:10px;max-width:420px">
+            <input type="password" name="pw" placeholder="New password (6+ characters)" autocomplete="new-password">
+            <button class="btn btn-small">Change</button>
+          </form>
+        </div>
+      </section>
+
+      <div class="savebar" id="savebar" hidden><span class="muted">You have unsaved changes</span><button class="btn" id="save">Save changes</button></div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="admin.js"></script>
+</body>
+</html>

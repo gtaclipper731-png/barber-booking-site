@@ -1,0 +1,20 @@
+# Render "Blueprint": tells Render how to run the site on the free plan.
+# Render asks for the three secret values when you create it; they are never stored in this file.
+services:
+  - type: web
+    name: toilet-barberz
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /api/info
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SECRET_KEY
+        sync: false
+      - key: SETUP_CODE
+        sync: false

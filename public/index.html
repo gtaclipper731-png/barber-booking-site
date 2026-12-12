@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f6f3">
+  <title>Toilet Barberz | $15 Haircuts in North Epping</title>
+  <meta name="description" content="Toilet Barberz in North Epping. Any haircut $15: tapers, skin fades, buzz cuts and more. Highlights and bleach too. Book online.">
+  <link rel="icon" href="logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Intro: scissors snip, name slides in, then the curtain lifts. ~3 s, once per visit. */
+    #intro { position: fixed; inset: 0; z-index: 1000; background: #17171a; color: #fff; display: grid; place-items: center;
+      animation: introOut .65s cubic-bezier(.7,0,.2,1) 2.35s forwards; cursor: pointer; }
+    #intro .in-wrap { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+    #intro svg { width: 92px; height: 92px; animation: introPop .6s cubic-bezier(.2,1.4,.4,1) both; }
+    #intro .blade { transform-box: view-box; transform-origin: 32px 29.8px; }
+    #intro .b1 { animation: snipA .28s ease-in-out .45s 6 alternate; }
+    #intro .b2 { animation: snipB .28s ease-in-out .45s 6 alternate; }
+    #intro .in-name { font: 800 clamp(1.6rem, 6vw, 2.4rem)/1 Inter, system-ui, sans-serif; letter-spacing: -.02em; overflow: hidden; position: relative; padding: 4px 2px; }
+    #intro .in-name span { display: inline-block; transform: translateY(110%); animation: introUp .7s cubic-bezier(.2,.9,.3,1) .75s forwards; }
+    #intro .in-name::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: #c9a56a;
+      transform: scaleX(0); transform-origin: left; animation: introLine .7s ease-out 1.25s forwards; }
+    #intro .in-sub { font: 500 .8rem/1 Inter, system-ui, sans-serif; letter-spacing: .22em; text-transform: uppercase; color: #a9a9b0; opacity: 0; animation: introFade .6s ease 1.55s forwards; }
+    @keyframes introPop { from { transform: scale(.4) rotate(-25deg); opacity: 0 } to { transform: none; opacity: 1 } }
+    @keyframes snipA { to { transform: rotate(-11deg) } }
+    @keyframes snipB { to { transform: rotate(11deg) } }
+    @keyframes introUp { to { transform: none } }
+    @keyframes introLine { to { transform: scaleX(1) } }
+    @keyframes introFade { to { opacity: 1 } }
+    @keyframes introOut { to { transform: translateY(-100%) } }
+    @media (prefers-reduced-motion: reduce) { #intro { display: none } }
+  </style>
+</head>
+<body>
+  <div id="intro" aria-hidden="true">
+    <div class="in-wrap">
+      <svg viewBox="0 0 64 64"><g fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round">
+        <g class="blade b1"><circle cx="20" cy="44" r="7"/><path d="M25 39 L44 14"/></g>
+        <g class="blade b2"><circle cx="44" cy="44" r="7"/><path d="M39 39 L20 14"/></g>
+      </g></svg>
+      <div class="in-name"><span>Toilet Barberz</span></div>
+      <div class="in-sub">North Epping</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var el = document.getElementById('intro');
+      var seen = false; try { seen = sessionStorage.getItem('tbIntro') === '1'; sessionStorage.setItem('tbIntro', '1'); } catch (e) {}
+      function done() { if (el && el.parentNode) el.parentNode.removeChild(el); }
+      if (seen) return done();                       // only on the first page load of a visit
+      el.addEventListener('click', done);            // tap to skip
+      el.addEventListener('animationend', function (e) { if (e.target === el) done(); });
+      setTimeout(done, 3600);                        // safety net
+    })();
+  </script>
+  <header class="nav">
+    <a href="#top" class="brand"><img src="logo.svg" alt="" width="36" height="36"><span>Toilet Barberz</span></a>
+    <nav>
+      <a href="#prices">Prices</a>
+      <a href="#cuts" id="navCuts" hidden>Cuts</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#book">Book</a>
+      <a href="#find">Location</a>
+      <a href="#book" class="btn btn-small">Book now</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-inner">
+        <p class="kicker">North Epping barber</p>
+        <h1>Toilet Barberz</h1>
+        <p class="tagline" id="tagline">Fresh cuts. Flush prices.</p>
+        <div class="hero-cta">
+          <a href="#book" class="btn">Book a cut</a>
+          <a class="btn btn-ghost" id="tiktokHero" href="https://www.tiktok.com/@toliet.barberz" target="_blank" rel="noopener">His TikTok</a>
+        </div>
+        <p class="notice" id="notice" hidden></p>
+      </div>
+      <div class="hero-card">
+        <h3>Prices</h3>
+        <div id="heroPrices"></div>
+        <a href="#book" class="btn btn-wide">Book now</a>
+      </div>
+    </section>
+
+    <section id="prices" class="section">
+      <h2>Prices</h2>
+      <p class="sub">No surprises. Every cut is the same price.</p>
+      <div class="cards" id="serviceCards"></div>
+      <ul class="cut-list">
+        <li>Tapers</li><li>Skin fades</li><li>Low / mid / high fades</li><li>Buzz cuts</li>
+        <li>Crops</li><li>Mullets</li><li>Burst fades</li><li>Line-ups</li><li>&amp; more</li>
+      </ul>
+    </section>
+
+    <section id="cuts" class="section" hidden>
+      <h2>Recent cuts</h2>
+      <p class="sub">Fresh from the chair. More on <a id="tiktokCuts" href="https://www.tiktok.com/@toliet.barberz" target="_blank" rel="noopener">TikTok</a>.</p>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <section id="reviews" class="section">
+      <div class="rv-head">
+        <div>
+          <h2>Reviews</h2>
+          <p class="sub" id="rvSummary">No reviews yet. Had a cut? Be the first.</p>
+        </div>
+        <button class="btn btn-ghost" type="button" id="rvOpen">Leave a review</button>
+      </div>
+      <form class="rv-form" id="rvForm" hidden novalidate>
+        <h3>How was your cut?</h3>
+        <div class="stars-pick" id="starsPick" role="radiogroup" aria-label="Rating">
+          <button type="button" data-s="1" aria-label="1 star">★</button><button type="button" data-s="2" aria-label="2 stars">★</button><button type="button" data-s="3" aria-label="3 stars">★</button><button type="button" data-s="4" aria-label="4 stars">★</button><button type="button" data-s="5" aria-label="5 stars">★</button>
+        </div>
+        <label style="max-width:320px">Your name<input name="name" maxlength="40" autocomplete="given-name" autocapitalize="words" placeholder="First name is fine"></label>
+        <label>Your review<textarea name="text" maxlength="600" rows="3" placeholder="e.g. Clean skin fade, quick and friendly. Will be back."></textarea></label>
+        <p class="error" id="rvError" role="alert"></p>
+        <div class="rv-actions"><button class="btn" type="submit" id="rvSend">Post review</button><button class="btn btn-ghost" type="button" id="rvCancel">Cancel</button></div>
+      </form>
+      <p class="rv-thanks" id="rvThanks" hidden></p>
+      <div class="rv-list" id="rvList"></div>
+      <button class="btn btn-ghost btn-small" type="button" id="rvMore" hidden>Show more reviews</button>
+    </section>
+
+    <section id="book" class="section book">
+      <h2>Book a spot</h2>
+      <p class="sub">Pick what you want, choose a day and time, done. No more DMs.</p>
+
+      <form id="bookForm" class="book-card" novalidate>
+        <div class="step">
+          <h3><span>1</span> What are you getting?</h3>
+          <div class="choice-row" id="serviceChoices"></div>
+        </div>
+        <div class="step">
+          <h3><span>2</span> Pick a day</h3>
+          <div class="days" id="days"></div>
+        </div>
+        <div class="step">
+          <h3><span>3</span> Pick a time</h3>
+          <div class="times" id="times"><p class="muted">Choose a day first.</p></div>
+        </div>
+        <div class="step">
+          <h3><span>4</span> Your details</h3>
+          <div class="fields">
+            <label>Name<input name="name" required enterkeyhint="next" autocapitalize="words" maxlength="60" autocomplete="given-name" placeholder="Your name"></label>
+            <label>Phone<input name="phone" type="tel" inputmode="tel" enterkeyhint="next" maxlength="20" autocomplete="tel" placeholder="04xx xxx xxx"></label>
+            <label>Email <small>(for your confirmation)</small><input name="email" type="email" inputmode="email" enterkeyhint="next" maxlength="100" autocomplete="email" autocapitalize="off" placeholder="you@email.com"></label>
+            <label>TikTok / Insta <small>(optional)</small><input name="social" maxlength="40" placeholder="@yourname"></label>
+          </div>
+        </div>
+        <div class="step">
+          <h3><span>5</span> Notes for the barber <small class="muted">(optional)</small></h3>
+          <p class="muted hint">Tell him what you want so he's ready when you rock up.</p>
+          <div class="quick" id="quickNotes">
+            <button type="button">Low taper</button><button type="button">Mid fade</button><button type="button">Skin fade</button>
+            <button type="button">Burst fade</button><button type="button">Keep length on top</button><button type="button">Line-up</button>
+            <button type="button">First time here</button><button type="button">I'll show a pic</button>
+          </div>
+          <textarea name="notes" maxlength="300" rows="3" placeholder="e.g. mid taper, keep length on top, add a part"></textarea>
+          <div class="count"><span id="noteCount">0</span>/300</div>
+        </div>
+        <div class="step">
+          <h3><span>6</span> How do you want to pay?</h3>
+          <div class="choice-row pay-row" id="payChoices"></div>
+        </div>
+        <div class="summary" id="summary"></div>
+        <p class="error" id="bookError" role="alert"></p>
+        <button class="btn btn-wide" type="submit" id="bookBtn" disabled>Confirm booking</button>
+      </form>
+
+      <div class="book-card done" id="done" hidden>
+        <div class="tick">✓</div>
+        <h3>You're booked in!</h3>
+        <p id="doneText"></p>
+        <p class="addr" id="doneAddr"></p>
+        <div class="calrow">
+          <a class="btn btn-small" id="calIcs" href="#" download="toilet-barberz-booking.ics">Add to calendar</a>
+          <a class="btn btn-ghost btn-small" id="calGoogle" href="#" target="_blank" rel="noopener">Google Calendar</a>
+        </div>
+        <p class="muted" id="doneEmailed" hidden></p>
+        <div class="paybox" id="payBox"></div>
+        <p class="muted">Screenshot this. Need to change it? Message <a id="doneTiktok" target="_blank" rel="noopener" href="https://www.tiktok.com/@toliet.barberz">@toliet.barberz</a> on TikTok.</p>
+        <button class="btn btn-ghost" type="button" id="again">Book another</button>
+      </div>
+    </section>
+
+    <section id="find" class="section find">
+      <div>
+        <h2>Where to find him</h2>
+        <p class="loc" id="location">North Epping NSW 2121</p>
+        <p class="muted" id="locNote">Exact address is sent when you book.</p>
+        <h3>Hours</h3>
+        <table class="hours" id="hours"></table>
+        <h3>Payment</h3>
+        <p class="muted" id="payList">PayID, bank transfer or pay in person.</p>
+        <h3>Contact</h3>
+        <p><a id="tiktokLink" href="https://www.tiktok.com/@toliet.barberz" target="_blank" rel="noopener">TikTok: @toliet.barberz</a></p>
+        <p id="phoneLine" hidden><a id="phoneLink" href="#"></a></p>
+      </div>
+      <iframe id="map" title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=North%20Epping%20NSW%202121&z=14&output=embed"></iframe>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> Toilet Barberz · North Epping</p>
+  </footer>
+
+  <div class="mobile-bar" id="mobileBar"><a href="#book" class="btn" id="mobileBarBtn">Book a cut · from $15</a></div>
+  <div class="lightbox" id="lightbox" hidden>
+    <button type="button" class="lb-close" aria-label="Close">✕</button>
+    <button type="button" class="lb-nav lb-prev" aria-label="Previous photo">‹</button>
+    <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+    <button type="button" class="lb-nav lb-next" aria-label="Next photo">›</button>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
